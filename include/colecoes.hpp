@@ -26,9 +26,9 @@ public:
         return &it->second;
     }
     bool remover(const IdSensor& id) {
-        // TODO 02: true somente quando uma entrada for removida.
-        (void)id;
-        return false;
+        // Etapa 02: true somente quando uma entrada for removida.
+        // erase(chave) devolve quantas entradas apagou: 0 (ausente) ou 1 no map.
+        return itens_.erase(id) == 1;
     }
     std::size_t quantidade() const { return itens_.size(); }
     std::set<IdSensor> ids() const {
